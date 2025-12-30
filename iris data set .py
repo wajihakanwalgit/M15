@@ -1,0 +1,21 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df = pd.read_csv("heart.csv")
+df.info()
+df.isnull().sum()
+sns.heatmap(df.corr(), annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap')
+df.hist(bins=15, color='lightblue', edgecolor='black')
+plt.suptitle('Histograms of Heart Disease Dataset Features')
+df.plot(kind='box', subplots=True, layout=(4,4), figsize=(12,10), color='orange', edgecolor='black')
+plt.suptitle('Box Plots of Heart Disease Dataset Features')
+plt.show()
+sns.barplot(data=df, x='sex', y='age', hue='target', palette='pastel', edgecolor='black')
+plt.title('Average Age by Sex and Heart Disease Status')
+df['sex'].value_counts()
+df['target'].value_counts()
+sns.countplot(x='target', data=df, palette='pastel', edgecolor='black') 
+sns.countplot(x='sex', data=df, hue="target", palette='pastel', edgecolor='black') 
+plt.title('Count of Heart Disease by Sex')
+plt.show()  
